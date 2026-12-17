@@ -18,7 +18,7 @@ import bannerImage from "@/assets/banner-horizon.jpg.asset.json";
 import { AuroraHero } from "@/components/ui/futurastic-hero-section";
 import ResponsiveHeroBanner from "@/components/ui/responsive-hero-banner";
 import {
-  banners,
+  banner,
   certifications,
   education,
   experience,
@@ -97,7 +97,7 @@ function Hero() {
   );
 }
 
-function Banner(text: (typeof banners)[keyof typeof banners]) {
+function Banner(text: typeof banner) {
   return (
     <Reveal>
       <ResponsiveHeroBanner
@@ -121,8 +121,6 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
-
-        <Banner {...banners.afterHero} />
 
         <Section id="about">
           <SectionHeading eyebrow="About Me" title="A little about me" />
@@ -198,8 +196,6 @@ function Index() {
             ))}
           </div>
         </Section>
-
-        <Banner {...banners.beforeProjects} />
 
         <Section id="projects">
           <SectionHeading
@@ -344,7 +340,7 @@ function Index() {
           </div>
         </Section>
 
-        <Banner {...banners.beforeContact} />
+        <Banner {...banner} />
 
         <Section id="contact">
           <Reveal className="glass relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-20">

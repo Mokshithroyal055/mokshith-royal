@@ -36,7 +36,7 @@ export default function ResponsiveHeroBanner({
   return (
     <section
       id={id}
-      className="relative isolate grid min-h-[60svh] w-full place-items-center overflow-hidden"
+      className="relative isolate grid min-h-[80svh] w-full place-items-center overflow-hidden"
     >
       <img
         src={backgroundImageUrl}
