@@ -50,17 +50,17 @@ export function Navbar() {
             <span className="bg-gradient-brand shadow-glow grid size-9 shrink-0 place-items-center rounded-xl font-display text-sm font-bold text-primary-foreground">
               {profile.initials}
             </span>
-            <span className="truncate font-display text-base font-semibold">{profile.name}</span>
+            <span className="truncate font-display text-base font-semibold md:hidden xl:inline">{profile.name}</span>
           </a>
 
-          <ul className="hidden items-center gap-1 lg:flex">
+          <ul className="hidden items-center md:flex lg:gap-1">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
                   aria-current={active === item.id ? "true" : undefined}
                   className={cn(
-                    "relative rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+                    "relative rounded-full px-2 py-2 text-xs font-medium whitespace-nowrap lg:px-3 lg:text-sm text-muted-foreground transition-colors hover:text-foreground",
                     active === item.id && "bg-accent text-foreground",
                   )}
                 >
@@ -75,14 +75,14 @@ export function Navbar() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="grid size-10 shrink-0 place-items-center rounded-xl border border-border text-foreground transition-colors hover:bg-accent lg:hidden"
+            className="grid size-10 shrink-0 place-items-center rounded-xl border border-border text-foreground transition-colors hover:bg-accent md:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
 
         {open && (
-          <ul className="mt-3 grid animate-fade-up gap-1 border-t border-border pt-3 lg:hidden">
+          <ul className="mt-3 grid animate-fade-up gap-1 border-t border-border pt-3 md:hidden">
             {navItems.map((item) => (
               <li key={item.id}>
                 <a
