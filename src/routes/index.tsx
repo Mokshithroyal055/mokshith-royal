@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowRight,
   ArrowUpRight,
   Award,
   BrainCircuit,
@@ -15,6 +14,7 @@ import type { ReactNode } from "react";
 import { GithubIcon, LinkedinIcon } from "@/components/portfolio/icons";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Reveal } from "@/components/portfolio/Reveal";
+import { AuroraHero } from "@/components/ui/futurastic-hero-section";
 import {
   certifications,
   education,
@@ -42,11 +42,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const btnPrimary =
-  "bg-gradient-brand shadow-glow group inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5 hover:scale-[1.03] active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden";
-const btnGhost =
-  "glass inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-blue/60 active:scale-[0.98] focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden";
 
 function SectionHeading({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
   return (
@@ -78,90 +73,24 @@ function PlaceholderTag() {
 
 function Hero() {
   return (
-    <section id="home" className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="bg-grid absolute inset-0" />
-        <div className="orb -top-24 -left-24 size-[28rem] animate-drift bg-brand-purple/40" />
-        <div className="orb top-1/3 -right-32 size-[32rem] animate-float-slow bg-brand-blue/35" />
-        <div className="orb bottom-0 left-1/3 size-72 animate-float bg-brand-cyan/20" />
-      </div>
-
-      <div className="mx-auto grid min-h-svh max-w-6xl items-center gap-14 px-5 pt-32 pb-20 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-        <div className="text-center lg:text-left">
-          <p className="glass inline-flex animate-fade-up items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-muted-foreground">
-            <Sparkles className="size-3.5 text-brand-purple" />
-            {profile.degreeShort} · {profile.year}
-          </p>
-          <h1
-            className="mt-7 animate-fade-up text-5xl leading-[1.05] font-bold sm:text-6xl xl:text-7xl"
-            style={{ animationDelay: "120ms" }}
-          >
-            Hi, I'm <span className="text-gradient animate-shimmer">{profile.name}</span>
-          </h1>
-          <p
-            className="mt-5 animate-fade-up font-display text-xl font-medium text-foreground/90 sm:text-2xl"
-            style={{ animationDelay: "220ms" }}
-          >
-            {profile.title}
-          </p>
-          <p
-            className="mx-auto mt-5 max-w-xl animate-fade-up text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0"
-            style={{ animationDelay: "320ms" }}
-          >
-            {profile.about}
-          </p>
-          <div
-            className="mt-9 flex animate-fade-up flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center lg:justify-start"
-            style={{ animationDelay: "420ms" }}
-          >
-            <a href="#projects" className={btnPrimary}>
-              View Projects
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </a>
-            <a href="#contact" className={btnGhost}>
-              Contact Me
-            </a>
-          </div>
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="relative mx-auto w-full max-w-md animate-fade-up"
-          style={{ animationDelay: "500ms" }}
-        >
-          <div className="bg-gradient-brand absolute -inset-6 rounded-[2.5rem] opacity-25 blur-3xl" />
-          <div className="glass relative animate-float rounded-3xl p-6 font-mono text-[13px] leading-7 sm:p-7 sm:text-sm">
-            <div className="mb-5 flex items-center gap-2">
-              <span className="size-3 rounded-full bg-destructive/80" />
-              <span className="size-3 rounded-full bg-chart-3/80" />
-              <span className="size-3 rounded-full bg-brand-cyan/80" />
-              <span className="ml-3 text-xs text-muted-foreground">about_me.py</span>
-            </div>
-            <p>
-              <span className="text-brand-purple">class</span>{" "}
-              <span className="text-brand-cyan">Student</span>:
-            </p>
-            <p className="pl-5">
-              degree = <span className="text-brand-blue">"B.Tech CSE (AI)"</span>
-            </p>
-            <p className="pl-5">
-              year = <span className="text-brand-blue">"{profile.year}"</span>
-            </p>
-            <p className="pl-5">interests = [</p>
-            {interests.map((item) => (
-              <p key={item} className="pl-10 text-brand-blue">
-                "{item}",
-              </p>
-            ))}
-            <p className="pl-5">]</p>
-            <p className="mt-2 text-muted-foreground">
-              &gt;&gt;&gt; keep_learning()
-              <span className="ml-1 inline-block h-4 w-2 animate-blink bg-brand-purple align-middle" />
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <AuroraHero
+      id="home"
+      badge={
+        <>
+          <Sparkles className="size-3.5 text-brand-purple" />
+          {profile.degreeShort} · {profile.year}
+        </>
+      }
+      title={
+        <>
+          Hi, I'm <span className="text-gradient animate-shimmer">{profile.name}</span>
+        </>
+      }
+      subtitle={profile.title}
+      description={profile.about}
+      primaryAction={{ label: "View Projects", href: "#projects" }}
+      secondaryAction={{ label: "Contact Me", href: "#contact" }}
+    />
   );
 }
 
