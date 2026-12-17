@@ -3,7 +3,7 @@
 // owner's real details and show a "Placeholder" tag on the page.
 
 export const profile = {
-  name: "Mokshith Royal",
+  name: "Ch.Mokshith Royal",
   initials: "MR",
   // Short title used in the browser tab.
   title: "B.Tech Student, Computer Science & AI",
@@ -32,6 +32,25 @@ export const navItems = [
   { id: "contact", label: "Contact" },
 ] as const;
 
+// Steps shown under "My learning journey" in About, oldest first.
+export const learningJourney: { period: string; title: string; text: string }[] = [
+  {
+    period: "2022 – 2025",
+    title: "Diploma in Computer Engineering (CME)",
+    text: "Studied at CBIT and built the Student Database Management System, which won 1st Prize.",
+  },
+  {
+    period: "2025 – 2028",
+    title: "B.Tech CSE (Artificial Intelligence)",
+    text: "Studying at CBIT and working on MediScan AI and Visual Scene Storyteller.",
+  },
+  {
+    period: "Now",
+    title: "Continuously learning",
+    text: "Exploring Artificial Intelligence, Machine Learning and Full Stack Development.",
+  },
+];
+
 export const careerInterests = [
   "Artificial Intelligence and Machine Learning",
   "Full Stack Web Development",
@@ -52,13 +71,13 @@ export const internship = {
 
 export const skillsNote = "Technologies I am familiar with or currently learning.";
 
-export const skillGroups: { title: string; skills: string[] }[] = [
-  { title: "Programming", skills: ["Python", "C", "Java"] },
-  { title: "AI / ML", skills: ["Machine Learning"] },
-  { title: "AI Technologies", skills: ["NLP", "Computer Vision"] },
-  { title: "Web Development", skills: ["HTML", "CSS", "JavaScript", "React"] },
-  { title: "Database", skills: ["SQL"] },
-  { title: "Tools", skills: ["VS Code", "Git"] },
+export const skillGroups: { title: string; note: string; skills: string[] }[] = [
+  { title: "Programming", note: "Languages I am familiar with.", skills: ["Python", "C", "Java"] },
+  { title: "AI / ML", note: "An area I am learning and exploring.", skills: ["Machine Learning"] },
+  { title: "AI Technologies", note: "Topics I am exploring through my projects.", skills: ["NLP", "Computer Vision"] },
+  { title: "Web Development", note: "Technologies I am familiar with or learning.", skills: ["HTML", "CSS", "JavaScript", "React"] },
+  { title: "Database", note: "Familiar with the basics.", skills: ["SQL"] },
+  { title: "Tools", note: "Tools I use while coding.", skills: ["VS Code", "Git"] },
 ];
 
 export const projectsIntro = "Projects from my Diploma and B.Tech.";
@@ -137,10 +156,9 @@ export const education: {
   },
   {
     degree: "Diploma – Computer Engineering (CME)",
-    institution: "Add your diploma college name",
+    institution: "Chaitanya Bharathi Institute of Technology (CBIT)",
     period: "2022 – 2025",
     details: [],
-    placeholder: true,
   },
 ];
 

@@ -32,4 +32,5 @@ use the editor.
 ## Project rules
 - All portfolio content (name, links, projects, education, certifications) lives in `src/lib/portfolio-data.ts`; components read from it. Why: one place to swap placeholders for real details.
 - The site is a single page at `/` with hash-anchored sections; nav ids come from `navItems`. Why: the owner asked for a smooth-scrolling one-page portfolio.
+- The contact form saves through the `sendContactMessage` server function (`src/lib/contact.functions.ts`, rules in `src/lib/contact.ts`) into `contact_submissions`, then calls `notifyOwner`; success is shown only when the save succeeded. Why: the owner asked for no fake success messages.
 - Dark-only theme: brand tokens and the `glass`, `text-gradient`, `bg-gradient-brand`, `reveal` utilities are defined in `src/styles.css`; use them instead of hard-coded colors.

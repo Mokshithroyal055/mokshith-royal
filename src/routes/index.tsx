@@ -14,6 +14,7 @@ import {
 import type { ReactNode } from "react";
 
 import { GithubIcon, LinkedinIcon } from "@/components/portfolio/icons";
+import { ContactForm } from "@/components/portfolio/ContactForm";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Reveal } from "@/components/portfolio/Reveal";
 import bannerImage from "@/assets/banner-horizon.jpg.asset.json";
@@ -28,6 +29,7 @@ import {
   education,
   experience,
   internship,
+  learningJourney,
   navItems,
   profile,
   projects,
@@ -184,6 +186,19 @@ function Index() {
             <Reveal className="glass rounded-3xl p-7 sm:p-9">
               <h3 className="text-xl font-semibold">Introduction</h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">{profile.about}</p>
+              <h3 className="mt-8 text-xl font-semibold">Education background</h3>
+              <ul className="mt-4 grid gap-3 text-sm text-muted-foreground">
+                {education.map((item) => (
+                  <li key={item.degree} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3">
+                    <GraduationCap className="mt-0.5 size-4 shrink-0 text-brand-blue" />
+                    <span className="min-w-0">
+                      <span className="font-medium text-foreground">{item.degree}</span>
+                      <br />
+                      {item.institution} · {item.period}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </Reveal>
             <div className="grid content-start gap-4">
               <Reveal>
@@ -208,6 +223,23 @@ function Index() {
               })}
             </div>
           </div>
+
+          <Reveal className="mt-12">
+            <h3 className="text-center text-xl font-semibold">My learning journey</h3>
+          </Reveal>
+          <ol className="mt-6 grid gap-6 md:grid-cols-3">
+            {learningJourney.map((step, i) => (
+              <li key={step.title} className="h-full">
+                <Reveal delay={i * 100} className="glass glass-hover h-full rounded-3xl p-6">
+                  <p className="font-mono text-xs tracking-wider text-brand-blue uppercase">
+                    {step.period}
+                  </p>
+                  <h4 className="mt-3 font-display text-lg font-semibold">{step.title}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </Section>
 
         <Section id="skills">
@@ -220,6 +252,7 @@ function Index() {
             {skillGroups.map((group, i) => (
               <Reveal key={group.title} delay={i * 80} className="glass rounded-3xl p-7">
                 <h3 className="text-lg font-semibold">{group.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{group.note}</p>
                 <ul className="mt-5 flex flex-wrap gap-3">
                   {group.skills.map((skill) => (
                     <li
@@ -482,9 +515,12 @@ function Index() {
                 Let's <span className="text-gradient">connect</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-                Reach out through any of the links below.
+                Send me a message with the form below.
               </p>
-              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+              <div className="mx-auto mt-10 max-w-3xl">
+                <ContactForm />
+              </div>
+              <div className="mt-6 grid gap-4 sm:grid-cols-3">
                 {[
                   { label: "Email", value: profile.email, href: profile.email && `mailto:${profile.email}`, icon: <Mail className="size-5" /> },
                   { label: "LinkedIn", value: profile.linkedin.replace(/^https?:\/\/(www\.)?/, ""), href: profile.linkedin, icon: <LinkedinIcon className="size-5" /> },
