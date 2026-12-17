@@ -97,3 +97,29 @@ export const certifications = [1, 2, 3].map((n) => ({
   date: "Month Year",
   placeholder: true,
 }));
+
+// Text for the three banners on the page, taken from the About text.
+export const banners = {
+  afterHero: {
+    badgeLabel: profile.year,
+    badgeText: profile.degreeShort,
+    title: "Passionate about",
+    titleLine2: "software & AI",
+    description:
+      "Passionate about software development, artificial intelligence and emerging technologies.",
+  },
+  beforeProjects: {
+    badgeLabel: "Python",
+    badgeText: "Basic programming",
+    title: "Building with",
+    titleLine2: "Python",
+    description: "I have basic Python programming and project experience.",
+  },
+  beforeContact: {
+    badgeLabel: profile.year,
+    badgeText: profile.degreeShort,
+    title: "Continuously learning,",
+    titleLine2: "exploring new technologies",
+    description: "I am continuously learning and exploring new technologies.",
+  },
+};

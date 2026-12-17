@@ -14,8 +14,11 @@ import type { ReactNode } from "react";
 import { GithubIcon, LinkedinIcon } from "@/components/portfolio/icons";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Reveal } from "@/components/portfolio/Reveal";
+import bannerImage from "@/assets/banner-horizon.jpg.asset.json";
 import { AuroraHero } from "@/components/ui/futurastic-hero-section";
+import ResponsiveHeroBanner from "@/components/ui/responsive-hero-banner";
 import {
+  banners,
   certifications,
   education,
   experience,
@@ -94,6 +97,22 @@ function Hero() {
   );
 }
 
+function Banner(text: (typeof banners)[keyof typeof banners]) {
+  return (
+    <Reveal>
+      <ResponsiveHeroBanner
+        backgroundImageUrl={bannerImage.url}
+        {...text}
+        primaryButtonText="View Projects"
+        primaryButtonHref="#projects"
+        secondaryButtonText="Contact Me"
+        secondaryButtonHref="#contact"
+        secondaryButtonIcon={<Mail className="size-4" />}
+      />
+    </Reveal>
+  );
+}
+
 const interestIcons = [Code2, BrainCircuit, Sparkles];
 
 function Index() {
@@ -102,6 +121,8 @@ function Index() {
       <Navbar />
       <main>
         <Hero />
+
+        <Banner {...banners.afterHero} />
 
         <Section id="about">
           <SectionHeading eyebrow="About Me" title="A little about me" />
@@ -177,6 +198,8 @@ function Index() {
             ))}
           </div>
         </Section>
+
+        <Banner {...banners.beforeProjects} />
 
         <Section id="projects">
           <SectionHeading
@@ -320,6 +343,8 @@ function Index() {
             ))}
           </div>
         </Section>
+
+        <Banner {...banners.beforeContact} />
 
         <Section id="contact">
           <Reveal className="glass relative overflow-hidden rounded-[2rem] px-6 py-14 text-center sm:px-12 sm:py-20">
