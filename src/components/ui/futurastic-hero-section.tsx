@@ -20,6 +20,7 @@ type AuroraHeroProps = {
   description?: ReactNode;
   primaryAction: { label: string; href: string };
   secondaryAction?: { label: string; href: string };
+  extraAction?: ReactNode;
 };
 
 // Aurora hero from 21st.dev, adapted to take its content as props and to cycle
@@ -32,6 +33,7 @@ export function AuroraHero({
   description,
   primaryAction,
   secondaryAction,
+  extraAction,
 }: AuroraHeroProps) {
   const reduceMotion = useReducedMotion();
   const phase = useMotionValue(0);
@@ -113,6 +115,7 @@ export function AuroraHero({
               {secondaryAction.label}
             </a>
           )}
+          {extraAction}
         </div>
       </div>
 

@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ch. Venkata Mokshith — Aspiring Software & AI Engineer" },
+      { title: "Mokshith Royal — B.Tech Student, Computer Science & AI" },
       { name: "description", content: "Portfolio of Ch. Venkata Mokshith, a 3rd Year B.Tech CSE (Artificial Intelligence) student." },
       { name: "author", content: "Ch. Venkata Mokshith" },
-      { property: "og:title", content: "Ch. Venkata Mokshith — Aspiring Software & AI Engineer" },
+      { property: "og:title", content: "Mokshith Royal — B.Tech Student, Computer Science & AI" },
       { property: "og:description", content: "Portfolio of Ch. Venkata Mokshith, a 3rd Year B.Tech CSE (Artificial Intelligence) student." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

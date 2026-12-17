@@ -5,9 +5,11 @@ import {
   BrainCircuit,
   Briefcase,
   Code2,
+  Download,
   GraduationCap,
   Mail,
   Sparkles,
+  Trophy,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -18,15 +20,19 @@ import bannerImage from "@/assets/banner-horizon.jpg.asset.json";
 import { AuroraHero } from "@/components/ui/futurastic-hero-section";
 import ResponsiveHeroBanner from "@/components/ui/responsive-hero-banner";
 import {
+  achievements,
   banner,
+  careerInterests,
   certifications,
+  currentlyLearning,
   education,
   experience,
-  interests,
+  internship,
   profile,
   projects,
   projectsIntro,
   skillGroups,
+  skillsNote,
 } from "@/lib/portfolio-data";
 
 const title = `${profile.name} — ${profile.title}`;
@@ -74,6 +80,38 @@ function PlaceholderTag() {
   );
 }
 
+// Stays inactive until `profile.resumeUrl` is filled in.
+function ResumeButton() {
+  const className =
+    "glass inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-foreground transition-all duration-300 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden";
+  if (!profile.resumeUrl) {
+    return (
+      <button
+        type="button"
+        disabled
+        title="Resume coming soon"
+        className={`${className} cursor-not-allowed opacity-60`}
+      >
+        <Download className="size-4" />
+        Download Resume
+        <span className="font-mono text-[10px] font-normal tracking-wider text-muted-foreground uppercase">
+          Soon
+        </span>
+      </button>
+    );
+  }
+  return (
+    <a
+      href={profile.resumeUrl}
+      download
+      className={`${className} hover:-translate-y-0.5 hover:border-brand-blue/60 active:scale-[0.98]`}
+    >
+      <Download className="size-4" />
+      Download Resume
+    </a>
+  );
+}
+
 function Hero() {
   return (
     <AuroraHero
@@ -89,10 +127,11 @@ function Hero() {
           Hi, I'm <span className="text-gradient animate-shimmer">{profile.name}</span>
         </>
       }
-      subtitle={profile.title}
+      subtitle={profile.headline}
       description={profile.about}
       primaryAction={{ label: "View Projects", href: "#projects" }}
       secondaryAction={{ label: "Contact Me", href: "#contact" }}
+      extraAction={<ResumeButton />}
     />
   );
 }
@@ -113,7 +152,7 @@ function Banner(text: typeof banner) {
   );
 }
 
-const interestIcons = [Code2, BrainCircuit, Sparkles];
+const interestIcons = [BrainCircuit, Code2, Sparkles];
 
 function Index() {
   return (
@@ -128,11 +167,12 @@ function Index() {
             <Reveal className="glass rounded-3xl p-7 sm:p-9">
               <h3 className="text-xl font-semibold">Introduction</h3>
               <p className="mt-4 leading-relaxed text-muted-foreground">{profile.about}</p>
-              <h3 className="mt-8 text-xl font-semibold">Career interests</h3>
-              <p className="mt-4 leading-relaxed text-muted-foreground">{profile.title}</p>
             </Reveal>
-            <div className="grid gap-4">
-              {interests.map((item, i) => {
+            <div className="grid content-start gap-4">
+              <Reveal>
+                <h3 className="text-xl font-semibold">Career interests</h3>
+              </Reveal>
+              {careerInterests.map((item, i) => {
                 const Icon = interestIcons[i] ?? BrainCircuit;
                 return (
                   <Reveal
@@ -157,43 +197,65 @@ function Index() {
           <SectionHeading
             eyebrow="Skills"
             title="Tools & technologies"
-            text="Skills I currently know. More will be added as I learn."
+            text={skillsNote}
           />
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {skillGroups.map((group, i) => (
-              <Reveal key={group.title} delay={i * 120} className="glass rounded-3xl p-7 sm:p-8">
-                <div className="flex items-center gap-3">
-                  <span className="bg-gradient-brand grid size-10 shrink-0 place-items-center rounded-xl text-primary-foreground">
-                    {i === 0 ? <Code2 className="size-5" /> : <BrainCircuit className="size-5" />}
-                  </span>
-                  <h3 className="text-lg font-semibold">{group.title}</h3>
-                </div>
-                <ul className="mt-6 flex flex-wrap gap-3">
-                  {group.skills.map((skill, k) =>
-                    skill.placeholder ? (
-                      <li
-                        key={k}
-                        className="rounded-full border border-dashed border-muted-foreground/50 px-4 py-2 text-sm text-muted-foreground"
-                      >
-                        {skill.name}
-                      </li>
-                    ) : (
-                      <li
-                        key={k}
-                        className="rounded-full border border-border bg-secondary/60 px-4 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-purple/60 hover:shadow-glow"
-                      >
-                        {skill.name}
-                        {skill.level && (
-                          <span className="ml-2 text-xs font-normal text-brand-blue">
-                            {skill.level}
-                          </span>
-                        )}
-                      </li>
-                    ),
-                  )}
+              <Reveal key={group.title} delay={i * 80} className="glass rounded-3xl p-7">
+                <h3 className="text-lg font-semibold">{group.title}</h3>
+                <ul className="mt-5 flex flex-wrap gap-3">
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="rounded-full border border-border bg-secondary/60 px-4 py-2 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-purple/60 hover:shadow-glow"
+                    >
+                      {skill}
+                    </li>
+                  ))}
                 </ul>
               </Reveal>
             ))}
+          </div>
+
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <Reveal className="glass rounded-3xl p-7 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="bg-gradient-brand grid size-10 shrink-0 place-items-center rounded-xl text-primary-foreground">
+                  <Sparkles className="size-5" />
+                </span>
+                <h3 className="text-lg font-semibold">Currently Learning</h3>
+              </div>
+              <ul className="mt-6 flex flex-wrap gap-3">
+                {currentlyLearning.map((item, k) => (
+                  <li
+                    key={k}
+                    className={
+                      item.placeholder
+                        ? "rounded-full border border-dashed border-muted-foreground/50 px-4 py-2 text-sm text-muted-foreground"
+                        : "rounded-full border border-border bg-secondary/60 px-4 py-2 text-sm font-medium"
+                    }
+                  >
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal delay={120} className="glass relative overflow-hidden rounded-3xl p-7 sm:p-8">
+              <div className="flex items-center gap-3">
+                <span className="bg-gradient-brand shadow-glow grid size-10 shrink-0 place-items-center rounded-xl text-primary-foreground">
+                  <Briefcase className="size-5" />
+                </span>
+                <h3 className="text-lg font-semibold">{internship.title}</h3>
+              </div>
+              <p className="mt-5 leading-relaxed text-muted-foreground">{internship.text}</p>
+              <a
+                href="#contact"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-brand-blue"
+              >
+                Contact Me
+                <ArrowUpRight className="size-4" />
+              </a>
+            </Reveal>
           </div>
         </Section>
 
@@ -212,15 +274,28 @@ function Index() {
                     <span className="absolute bottom-4 left-5 font-mono text-4xl font-bold text-primary-foreground/70">
                       0{i + 1}
                     </span>
+                    {project.award && (
+                      <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-background/70 px-3 py-1 text-xs font-semibold text-foreground">
+                        <Trophy className="size-3.5 text-brand-blue" />
+                        {project.award}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-lg font-semibold">{project.title}</h3>
-                      {project.placeholder && <PlaceholderTag />}
-                    </div>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      {project.description}
+                    <p className="font-mono text-xs tracking-wider text-brand-blue uppercase">
+                      {project.context}
                     </p>
+                    <h3 className="mt-2 text-lg font-semibold">{project.title}</h3>
+                    <div className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                      <p>{project.description}</p>
+                      {project.features && <p className="mt-2">Features: {project.features.join(", ")} student records.</p>}
+                      {project.placeholder && (
+                        <p className="mt-3 flex flex-wrap items-center gap-2">
+                          <PlaceholderTag />
+                          More details to be added.
+                        </p>
+                      )}
+                    </div>
                     <ul className="mt-5 flex flex-wrap gap-2">
                       {project.tags.map((tag, t) => (
                         <li
@@ -231,18 +306,46 @@ function Index() {
                         </li>
                       ))}
                     </ul>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-brand-blue"
-                    >
-                      <GithubIcon className="size-4" />
-                      View on GitHub
-                      <ArrowUpRight className="size-4" />
-                    </a>
+                    {project.github ? (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-brand-blue"
+                      >
+                        <GithubIcon className="size-4" />
+                        View on GitHub
+                        <ArrowUpRight className="size-4" />
+                      </a>
+                    ) : (
+                      <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+                        <GithubIcon className="size-4" />
+                        GitHub link to be added
+                      </span>
+                    )}
                   </div>
                 </article>
+              </Reveal>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="achievements">
+          <SectionHeading eyebrow="Achievements" title="Recognition" />
+          <div className="mx-auto grid max-w-3xl gap-6">
+            {achievements.map((item, i) => (
+              <Reveal
+                key={item.title + item.detail}
+                delay={i * 100}
+                className="glass glass-hover grid grid-cols-[auto_minmax(0,1fr)] items-center gap-5 rounded-3xl p-7"
+              >
+                <span className="bg-gradient-brand shadow-glow grid size-14 shrink-0 place-items-center rounded-2xl text-primary-foreground">
+                  <Trophy className="size-7" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-xl font-semibold">{item.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{item.detail}</p>
+                </div>
               </Reveal>
             ))}
           </div>
@@ -286,38 +389,44 @@ function Index() {
 
         <Section id="education">
           <SectionHeading eyebrow="Education" title="Academic background" />
-          <Reveal className="glass mx-auto max-w-3xl rounded-3xl p-7 sm:p-10">
-            <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-5">
-              <span className="bg-gradient-brand shadow-glow grid size-14 shrink-0 place-items-center rounded-2xl text-primary-foreground">
-                <GraduationCap className="size-7" />
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-xl font-semibold sm:text-2xl">{education.degree}</h3>
-                <p className="mt-1 font-medium text-brand-blue">{education.status}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
-                  <span>{education.institution}</span>
-                  <span aria-hidden="true">•</span>
-                  <span>{education.period}</span>
-                  <PlaceholderTag />
+          <div className="mx-auto grid max-w-3xl gap-6">
+            {education.map((item, i) => (
+              <Reveal key={item.degree} delay={i * 100} className="glass rounded-3xl p-7 sm:p-10">
+                <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-5">
+                  <span className="bg-gradient-brand shadow-glow grid size-14 shrink-0 place-items-center rounded-2xl text-primary-foreground">
+                    <GraduationCap className="size-7" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-xl font-semibold sm:text-2xl">{item.degree}</h3>
+                    {item.status && <p className="mt-1 font-medium text-brand-blue">{item.status}</p>}
+                    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+                      <span>{item.institution}</span>
+                      <span aria-hidden="true">•</span>
+                      <span>{item.period}</span>
+                      {item.placeholder && <PlaceholderTag />}
+                    </div>
+                    {item.details.length > 0 && (
+                      <ul className="mt-5 grid gap-2 text-sm text-muted-foreground">
+                        {item.details.map((d) => (
+                          <li key={d} className="flex items-center gap-2">
+                            <span className="bg-gradient-brand size-1.5 shrink-0 rounded-full" />
+                            {d}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </div>
-                <ul className="mt-5 grid gap-2 text-sm text-muted-foreground">
-                  {education.details.map((d) => (
-                    <li key={d} className="flex items-center gap-2">
-                      <span className="bg-gradient-brand size-1.5 shrink-0 rounded-full" />
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
         </Section>
 
         <Section id="certifications">
           <SectionHeading
             eyebrow="Certifications"
-            title="Courses & credentials"
-            text="Certifications will be listed here."
+            title="Participation certificates"
+            text="Certificates will be added here."
           />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map((cert, i) => (
@@ -360,26 +469,43 @@ function Index() {
               </p>
               <div className="mt-10 grid gap-4 sm:grid-cols-3">
                 {[
-                  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: <Mail className="size-5" /> },
+                  { label: "Email", value: profile.email, href: profile.email && `mailto:${profile.email}`, icon: <Mail className="size-5" /> },
                   { label: "LinkedIn", value: profile.linkedin.replace(/^https?:\/\/(www\.)?/, ""), href: profile.linkedin, icon: <LinkedinIcon className="size-5" /> },
                   { label: "GitHub", value: profile.github.replace(/^https?:\/\/(www\.)?/, ""), href: profile.github, icon: <GithubIcon className="size-5" /> },
-                ].map((c) => (
-                  <a
-                    key={c.label}
-                    href={c.href}
-                    target={c.label === "Email" ? undefined : "_blank"}
-                    rel="noreferrer"
-                    className="glass glass-hover flex min-w-0 flex-col items-center gap-3 rounded-2xl p-6"
-                  >
-                    <span className="bg-gradient-brand grid size-11 place-items-center rounded-xl text-primary-foreground">
-                      {c.icon}
-                    </span>
-                    <span className="font-display font-semibold">{c.label}</span>
-                    <span className="max-w-full truncate text-sm text-muted-foreground">
-                      {c.value}
-                    </span>
-                  </a>
-                ))}
+                ].map((c) => {
+                  const body = (
+                    <>
+                      <span className="bg-gradient-brand grid size-11 place-items-center rounded-xl text-primary-foreground">
+                        {c.icon}
+                      </span>
+                      <span className="font-display font-semibold">{c.label}</span>
+                      <span className="max-w-full truncate text-sm text-muted-foreground">
+                        {c.value || "To be added"}
+                      </span>
+                    </>
+                  );
+                  return c.href ? (
+                    <a
+                      key={c.label}
+                      href={c.href}
+                      target={c.label === "Email" ? undefined : "_blank"}
+                      rel="noreferrer"
+                      className="glass glass-hover flex min-w-0 flex-col items-center gap-3 rounded-2xl p-6"
+                    >
+                      {body}
+                    </a>
+                  ) : (
+                    <div
+                      key={c.label}
+                      className="glass flex min-w-0 flex-col items-center gap-3 rounded-2xl border-dashed p-6 opacity-70"
+                    >
+                      {body}
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="mt-8 flex justify-center">
+                <ResumeButton />
               </div>
             </div>
           </Reveal>
