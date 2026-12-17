@@ -21,6 +21,7 @@ type AuroraHeroProps = {
   primaryAction: { label: string; href: string };
   secondaryAction?: { label: string; href: string };
   extraAction?: ReactNode;
+  footer?: ReactNode;
 };
 
 // Aurora hero from 21st.dev, adapted to take its content as props and to cycle
@@ -34,6 +35,7 @@ export function AuroraHero({
   primaryAction,
   secondaryAction,
   extraAction,
+  footer,
 }: AuroraHeroProps) {
   const reduceMotion = useReducedMotion();
   const phase = useMotionValue(0);
@@ -117,6 +119,11 @@ export function AuroraHero({
           )}
           {extraAction}
         </div>
+        {footer && (
+          <div className="mt-10 animate-fade-up" style={{ animationDelay: "520ms" }}>
+            {footer}
+          </div>
+        )}
       </div>
 
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
